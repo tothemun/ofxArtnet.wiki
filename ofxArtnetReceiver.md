@@ -11,14 +11,14 @@ Recieves ArtNet data.
 * [getData](#getData)
 * [getNextData](#getNextData)
 
-### Constructor
+### constructor
 ```c++
 ofxArtnetReciever()
 ```
 
 ***
 
-### Destructor 
+### sestructor 
 ```c++
 ~ofxArtnetReciever()
 ```
@@ -58,3 +58,12 @@ void getNextData(ofxArtnetMessage& m);
 ```
 
 Takes a refrence to an instance of `ofxArtnetMessage` and assigns it to the data received from ArtNet. Similar to `getData`, but only assigns the first message.
+
+## Protected Methods
+
+### threadedFunction
+```c++
+void threadedFunction();
+```
+
+While the thread is running, monitors UDP connection for incoming ArtNet data.
