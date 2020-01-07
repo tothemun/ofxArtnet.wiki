@@ -2,33 +2,59 @@
 
 Recieves ArtNet data.
 
-## Methods
+## Public Methods
 
-* ofxArtnetReciever
+* [ofxArtnetReciever](####Constructor)
 * ~ofxArtnetReciever
 * setup
 * hasMessage
 * getData
 * getNextData
 
-**Constructor**
-```C++
+#### Constructor
+```c++
 ofxArtnetReciever()
 ```
-
 
 ***
 
 **Destructor**
-```C++
+```c++
 ~ofxArtnetReciever()
 ```
 
+If the thread is running, it stops the thread and closes the connection.
 
 ***
 
-**Setup**
+**setup**
 ```C++
-setup(const unit16_t port = 6454);
+void setup(const unit16_t port = 6454);
+```
+Sets up UDP and opens a connection on the specified port.
+***
+
+**hasMessage**
+```c++
+bool hasMessage() const;
 ```
 
+Returns true if there is an ArtNet message on the specified port.
+
+***
+
+**getData**
+```c++
+void getData(ofxArtnetMessage& m);
+```
+
+Takes a refrence to an instance of `ofxArtnetMessage` and assigns it to the data received from ArtNet. Loops through all current messages.
+
+***
+
+**getNextData**
+```c++
+void getNextData(ofxArtnetMessage& m);
+```
+
+Takes a refrence to an instance of `ofxArtnetMessage` and assigns it to the data received from ArtNet. Similar to `getData`, but only assigns the first message.
